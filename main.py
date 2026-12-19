@@ -1,42 +1,21 @@
-import tkinter as tk
+"""Ponto de entrada do Gestor+ (Flet)."""
+from pathlib import Path
 
-janela = tk.Tk()
+import flet as ft
 
-janela.title("Login - Sistema de Estoque")
-janela.geometry("500x300")
-janela.resizable(False, False)
+from interface.login_tela import tela_login
+from interface.dashboard_tela import tela_dashboard
 
-titulo = tk.Label(
-    janela,
-    text="📦 Gestor+",
-    font=("Arial", 16, "bold")
-)
-titulo.pack(pady=20)
 
-tk.Label(janela, text="Usuário").pack()
+def main(page: ft.Page):
+    def abrir_login():
+        tela_login(page, abrir_dashboard)
 
-entrada_usuario = tk.Entry(janela,width=30)
-entrada_usuario.pack()
+    def abrir_dashboard(usuario):
+        tela_dashboard(page, usuario, sair=abrir_login)
 
-tk.Label(janela, text="Senha").pack()
+    abrir_login()
 
-entrada_senha = tk.Entry(janela,width=30, show="*")
-entrada_senha.pack()
 
-btn_login = tk.Button(
-    janela,
-    text="Entrar",
-    bg="#0D6EFD",
-    fg="white",
-    activebackground="#0B5ED7",
-    activeforeground="white",
-    font=("Segoe UI", 10, "bold"),
-    relief="flat",
-    bd=0,
-    padx=20,
-    pady=8,
-    cursor="hand2"
-)
-btn_login.pack(pady=20)
-
-janela.mainloop()
+if __name__ == "__main__":
+    ft.run(main, assets_dir=str(Path(__file__).resolve().parent / "assets"))

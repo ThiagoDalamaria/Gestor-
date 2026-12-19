@@ -1,5 +1,5 @@
 from datetime import datetime
-from cadastro import cadastrar_produto
+from cadastro_produto import cadastrar_produto
 from remover import remover_produto
 from consulta import consulta_cadastro
 from funções import linha_l
@@ -34,7 +34,7 @@ while True:
         consulta_cadastro()
     elif opcao == "4":
         atualizar_produto_menu()
-     elif opcao == "5":
+    elif opcao == "5":
         print("Encerrando... ")
         break
     else:
