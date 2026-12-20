@@ -1,88 +1,111 @@
-#  GESTOR+ 
+# Gestor+
 
----
+![Gestor+](assets/logo_gestor.png)
 
-## 🧾 Sistema de Gerenciamento de Estoque
+Sistema desktop de gerenciamento de produtos e estoque, desenvolvido em Python com interface Flet e persistência em MySQL. O projeto evoluiu de uma aplicação de terminal para uma interface gráfica modular, preservando o banco de dados existente.
 
-Sistema desenvolvido em Python para gerenciamento de produtos com persistência de dados em MySQL. O projeto implementa operações CRUD (Create, Read, Update e Delete), validação de dados de entrada e estrutura modular para organização da lógica de negócio e acesso ao banco de dados.
+## Funcionalidades
 
-## 👁‍🗨 Visão Geral
+| Módulo | Estado |
+|---|---|
+| Login | Interface Flet, validação de credenciais no MySQL e exibição do usuário autenticado |
+| Dashboard | Indicadores calculados sobre dados reais e tabela dos últimos cinco cadastros |
+| Cadastro | Formulário gráfico, validação, gravação parametrizada no MySQL e retorno ao painel recalculado |
+| Produtos | Listagem e filtro por nome ou código na interface |
+| Atualização e remoção | Disponíveis no backend e na versão CLI; telas gráficas pendentes |
+| Movimentações e estoque | Módulos planejados |
+| Usuários e configurações | Módulos planejados |
 
-O objetivo do projeto é fornecer uma aplicação de linha de comando (CLI) capaz de gerenciar produtos armazenados em banco de dados relacional, aplicando conceitos fundamentais de desenvolvimento back-end, modelagem de dados e integração com banco de dados.
+A identidade visual utiliza tema escuro, logotipo próprio, destaque azul na navegação e cores de alerta para quantidade. O dashboard não contém dados fictícios, relógio ou rodapé de status. Estoque baixo significa até cinco unidades; entre seis e dez, a quantidade é exibida em amarelo. O valor total é calculado como a soma de preço de custo × quantidade de cada produto, com `Decimal`.
 
----
+## Tecnologias
 
-## 🤖Tecnologias Utilizadas 
-![Python](https://img.shields.io/badge/Python-008000?style=for-the-badge&logo=python&logoColor=yellow)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+- Python 3.13
+- Flet 1.1.4 (versão informada no ambiente de desenvolvimento)
+- MySQL e MySQL Connector/Python
+- python-dotenv e Decimal
 
----
+## Arquitetura
 
-## 🏦 Estrutura do Projeto
+```text
+Gestor-/
+├── assets/
+│   └── logo_gestor.png
+├── backend/
+│   ├── __init__.py
+│   ├── db.py
+│   └── regras.py
+├── interface/
+│   ├── __init__.py
+│   ├── login_tela.py
+│   ├── dashboard_tela.py
+│   └── cadastro_tela.py
+├── tests/
+├── main.py
+├── schema.sql
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
 
-### Sistema-de-Controle 🗂
+Os arquivos da antiga interface de terminal e o protótipo CustomTkinter permanecem no repositório como código legado. `main.py` é o ponto de entrada atual.
 
-📂`menu.py ` <br>
-📂`cadastro_produto.py ` <br>
-📂`consulta.py ` <br>
-📂`remover.py ` <br>
-📂`atualizar.py ` <br>
-📂`login.py ` <br> 
-📂`db.py ` <br>
-📂`funções.py ` <br>
+- **Interface:** componentes, layout, navegação e feedback.
+- **Regras:** validação de produto, indicadores e formatação monetária.
+- **Backend:** consultas parametrizadas, conexão e transações MySQL.
 
- ---
+Fluxo: **Login → MySQL → Dashboard → Cadastro → MySQL → Dashboard atualizado**.
 
-## 📋 Responsabilidades dos Módulos
+## Banco de dados
 
-| Módulo | Responsabilidade |
-|----------|----------|
-| menu.py | Interface principal e navegação |
-| cadastro_produto.py | Cadastro de produtos |
-| consulta.py | Consulta e exibição de registros |
-| remover.py | Exclusão de produtos |
-| atualizar.py | Atualização de produtos |
-| login.py | Autenticação de usuários |
-| db.py | Operações de acesso ao banco de dados |
-| funções.py | Funções auxiliares e reutilizáveis |
+A aplicação utiliza o schema configurado em `DB_NAME`, inicialmente `bdverifica`, e as tabelas existentes:
 
+| Tabela | Campos |
+|---|---|
+| `cadastro` | `idcadastro`, `nome`, `codigo`, `preco`, `quantidade` |
+| `usuarios` | `id`, `usuario`, `senha` |
 
- ---
+Todas as operações de produto utilizam `cadastro`, sem criar uma tabela concorrente chamada `produtos`. Para uma instalação vazia, selecione um schema no MySQL e execute `schema.sql`. Em um banco existente, preserve os dados; confirme a estrutura e a restrição UNIQUE de `codigo` antes de usá-lo.
 
-## 🧠 Conceitos Aplicados
+## Execução no Windows
 
-- Programação modular <br>
-- CRUD completo <br>
-- Manipulação de banco de dados relacionais <br>
-- SQL parametrizado <br>
-- Tratamento de exceções <br>
-- Separação de responsabilidades <br>
-- Validação de entrada de dados <br>
-- Persistência de dados <br> 
-- Organização de projeto em múltiplos módulos <br> 
+1. Clone o repositório e abra sua pasta no PyCharm.
+2. Crie e ative um ambiente virtual (se ainda não existir).
 
----
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+py -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
 
-## 📈 Melhorias Planejadas 
+3. Edite localmente `.env` com os parâmetros do MySQL. Nunca publique esse arquivo.
+4. Utilize um usuário de teste já cadastrado no banco local. Esta versão usa o formato legado de senhas em texto puro; não utilize credenciais reais ou de produção.
+5. Execute:
 
-- Controle de níveis de acesso <br>
-- Registro de movimentações de estoque <br> 
-- Histórico de alterações <br>
-- Relatórios gerenciais <br>
-- Exportação de dados <br>
-- API REST utilizando FastAPI <br>
-- Interface gráfica para desktop <br>
-- Testes automatizados <br>
+```powershell
+py main.py
+```
 
----
+O CRUD de terminal pode ser acessado separadamente com `py menu.py`, para fins de estudo.
 
-## 👨‍💻 Autor
+## Testes
 
-Projeto desenvolvido para fins de estudo e aprimoramento das competências em desenvolvimento Back-end, banco de dados e engenharia de software.
+```powershell
+py -m unittest discover -s tests
+```
 
+Os testes de regras são independentes de um servidor MySQL. A autenticação, gravação e renderização desktop precisam também ser verificadas no ambiente real.
 
+## Próximas etapas
 
+- Concluir telas de atualização e remoção.
+- Registrar entradas, vendas, transferências e outras movimentações com histórico.
+- Manter sidebar fixa entre telas.
+- Migrar senhas legadas para hashes seguros antes de uso em produção e implementar níveis de acesso.
+- Relatórios, testes de integração e evolução da documentação.
 
+## Autor
 
-
-
+Thiago Dias Dalamaria — estudante de Engenharia de Software. Projeto de portfólio voltado à prática de desenvolvimento back-end, bancos de dados relacionais e construção de interfaces desktop.
